@@ -23,8 +23,6 @@ The paper counts *symbol* comparisons: keys are words from a random source, and 
 python -m pip install -r requirements.txt
 ```
 
-Every script fits easily in 8 GB of RAM. In our checks, the largest experiment case (n = 100,000) peaked at about 50 MB and `part_e_checks.py` at about 200 MB.
-
 ## Files
 
 | File | What it does | Report section |
