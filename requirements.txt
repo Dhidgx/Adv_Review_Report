@@ -1,0 +1,4 @@
+# Only theory.py, analyze.py and part_e_checks.py need these.
+# realistic_sorting.py, the tests, verify_theory.py and experiments.py use the standard library only.
+numpy
+matplotlib

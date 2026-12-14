@@ -1,0 +1,4 @@
+Python 3.14.2 (CPython)
+OS: Windows-10-10.0.19045-SP0
+CPU: Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz (8 logical cores)
+RAM: 7.8 GB

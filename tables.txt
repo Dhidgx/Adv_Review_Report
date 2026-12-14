@@ -1,0 +1,121 @@
+Read results.csv: 137 (source, order, algorithm, n) groups, runs per group: [5]. Problems (unsorted output or exhausted words): 0
+
+TABLE 1. Running time in seconds, random input order (mean +- standard deviation over the runs)
+  Source M2: unbiased binary (h = 0.693)
+        n             QuickSort         InsertionSort            BubbleSort     Timsort (counted)     Built-in sort (C)
+      100   0.00101 +- 0.000285    0.0034 +- 0.000908    0.00704 +- 0.00209   0.000877 +- 0.00027  2.84e-05 +- 1.13e-05
+      300    0.00266 +- 0.00145     0.0169 +- 0.00475      0.0442 +- 0.0108   0.00204 +- 0.000506   5.1e-05 +- 1.23e-05
+     1000     0.0102 +- 0.00416       0.163 +- 0.0437        0.47 +- 0.0694    0.00827 +- 0.00301  0.000202 +- 6.57e-05
+     3000      0.0422 +- 0.0124         1.42 +- 0.258         4.16 +- 0.479     0.0274 +- 0.00307  0.000657 +- 0.000106
+    10000        0.171 +- 0.029           14 +- 0.706          50.1 +- 2.08       0.124 +- 0.0314    0.0031 +- 0.000985
+    30000       0.474 +- 0.0318                                                     0.47 +- 0.151     0.0133 +- 0.00146
+   100000         2.29 +- 0.445                                                    1.75 +- 0.0534      0.0741 +- 0.0136
+  Source B0.9: biased binary, p = 0.9 (h = 0.325)
+        n             QuickSort         InsertionSort            BubbleSort     Timsort (counted)     Built-in sort (C)
+      100  0.000993 +- 0.000104   0.00276 +- 0.000495    0.00697 +- 0.00061  0.000935 +- 0.000149   1.86e-05 +- 2.7e-06
+      300    0.00365 +- 0.00109       0.02 +- 0.00492      0.0544 +- 0.0138   0.00305 +- 0.000763  5.96e-05 +- 1.65e-05
+     1000     0.0165 +- 0.00544       0.212 +- 0.0475       0.645 +- 0.0586      0.013 +- 0.00361  0.000224 +- 6.22e-05
+     3000      0.0801 +- 0.0253         1.92 +- 0.159         6.15 +- 0.479      0.0527 +- 0.0163  0.000996 +- 0.000304
+    10000       0.247 +- 0.0225          20.5 +- 0.74                             0.196 +- 0.0262   0.00318 +- 0.000662
+    30000        0.961 +- 0.269                                                    0.772 +- 0.104      0.0161 +- 0.0016
+   100000         3.48 +- 0.104                                                        3 +- 0.204      0.0901 +- 0.0148
+
+TABLE 2. Running time vs its theoretical shape (fit T = c*f(n) on the 3 largest n)
+  src   order   algorithm                f(n)               c    slope   theory      dev
+  B0.9  random  QuickSort                n ln^2 n    2.85e-07    1.148    1.193    46.3%
+  B0.9  random  InsertionSort            n^2          2.1e-07    1.984    2.000     2.5%
+  B0.9  random  BubbleSort               n^2 ln n    9.45e-08    2.053    2.146     9.7%
+  B0.9  random  Timsort (counted)        n ln^2 n    2.33e-07    1.184    1.193    17.5%
+  B0.9  random  Built-in sort (C)        n ln n       5.2e-08    1.452    1.097    50.5%
+  M2    random  QuickSort                n ln^2 n    1.73e-07    1.131    1.193    26.8%
+  M2    random  QuickSort, random pivot  n ln^2 n    1.69e-07    1.136    1.193    25.9%
+  M2    random  InsertionSort            n^2         1.53e-07    1.935    2.000     8.6%
+  M2    random  BubbleSort               n^2 ln n    5.98e-08    2.028    2.124    13.8%
+  M2    random  Timsort (counted)        n ln^2 n    1.42e-07    1.149    1.193    22.4%
+  M2    random  Built-in sort (C)        n ln n      4.53e-08    1.379    1.097    42.1%
+  M2    reverse QuickSort                n^2         2.61e-07    1.899    2.000    12.4%
+  M2    reverse QuickSort, random pivot  n ln^2 n    1.57e-07    1.198    1.193     5.7%
+  M2    reverse InsertionSort            n^2         2.69e-07    1.910    2.000     7.4%
+  M2    reverse BubbleSort               n^2         3.01e-07    1.969    2.000     2.9%
+  M2    reverse Timsort (counted)        n ln n         2e-07    1.244    1.097    17.6%
+  M2    reverse Built-in sort (C)        n           5.06e-08    1.632    1.000    99.7%
+  M2    sorted  QuickSort                n^2         2.66e-07    1.853    2.000    11.8%
+  M2    sorted  QuickSort, random pivot  n ln^2 n    1.61e-07    1.111    1.193    28.7%
+  M2    sorted  InsertionSort            n ln n      1.68e-07    1.104    1.097    15.4%
+  M2    sorted  BubbleSort               n^2 ln n    8.48e-08    1.948    2.146    18.0%
+  M2    sorted  Timsort (counted)        n ln n      2.16e-07    1.171    1.097    14.8%
+  M2    sorted  Built-in sort (C)        n           5.28e-08    1.565    1.000    84.1%
+  slope = measured log-log slope on the 3 largest n; theory = slope of f(n) there; dev = largest |T/fit - 1| for n >= 1000
+
+TABLE 3. Comparison counts vs exact theory, random input order
+  exact E[K]: Part C formulas; exact E[S]: theory.py (prefix method, checked against the paper's Prop. 7 in Part E); lead = paper's Table 3 leading term
+  src   algorithm           n runs        mean K       dK         mean S     exact E[S]       dS      z    S/lead E[S]/lead
+  M2    QuickSort         100    5           646   -0.32%           2289           2295   -0.25%  -0.15     0.748     0.750
+  M2    QuickSort         300    5          2535   -1.83%          10736          10803   -0.62%  -0.33     0.762     0.767
+  M2    QuickSort        1000    5         11119    1.21%          54665          54233    0.80%   0.84     0.794     0.788
+  M2    QuickSort        3000    5         38432   -2.75%         221915         223434   -0.68%  -1.03     0.800     0.805
+  M2    QuickSort       10000    5        151577   -2.69%         994709        1006516   -1.17%  -2.17     0.813     0.822
+  M2    QuickSort       30000    5        537119    0.74%        3826276        3845394   -0.50%  -0.96     0.832     0.836
+  M2    QuickSort      100000    5       2090143    3.57%       16324917       16234589    0.56%   1.15     0.854     0.849
+  M2    InsertionSort     100    5          2596    1.02%           5506           5465    0.75%   0.37     1.101     1.093
+  M2    InsertionSort     300    5         22176   -2.39%          45831          46860   -2.20%  -1.59     1.018     1.041
+  M2    InsertionSort    1000    5        249290   -0.58%         505865         507921   -0.40%  -0.43     1.012     1.016
+  M2    InsertionSort    3000    5       2268418    0.72%        4541978        4528504    0.30%   1.11     1.009     1.006
+  M2    InsertionSort   10000    5      25002370   -0.02%       50158033       50112361    0.09%   0.63     1.003     1.002
+  M2    BubbleSort        100    5          4950    0.00%          19930          19659    1.38%   0.87     1.200     1.184
+  M2    BubbleSort        300    5         44850    0.00%         216056         211945    1.94%   1.10     1.167     1.145
+  M2    BubbleSort       1000    5        499500    0.00%        2796110        2785725    0.37%   0.34     1.122     1.118
+  M2    BubbleSort       3000    5       4498500    0.00%       28424707       28626262   -0.70%  -2.18     1.094     1.101
+  M2    BubbleSort      10000    5      49995000    0.00%      361631884      361439738    0.05%   0.36     1.089     1.088
+  B0.9  QuickSort         100    5           679    4.81%           6241           5869    6.33%   1.62     0.957     0.900
+  B0.9  QuickSort         300    5          2544   -1.46%          27949          26921    3.82%   1.70     0.931     0.897
+  B0.9  QuickSort        1000    5         11317    3.01%         135006         132144    2.17%   1.09     0.920     0.900
+  B0.9  QuickSort        3000    5         40418    2.27%         547476         535709    2.20%   1.30     0.925     0.906
+  B0.9  QuickSort       10000    5        158908    2.01%        2430447        2379628    2.14%   2.08     0.931     0.912
+  B0.9  QuickSort       30000    5        526431   -1.27%        8996194        8997851   -0.02%  -0.04     0.917     0.917
+  B0.9  QuickSort      100000    5       2020229    0.11%       37720312       37636522    0.22%   0.35     0.925     0.923
+  B0.9  InsertionSort     100    5          2552   -0.69%          15344          14990    2.36%   0.42     1.105     1.079
+  B0.9  InsertionSort     300    5         22192   -2.32%         132489         129310    2.46%   1.65     1.060     1.034
+  B0.9  InsertionSort    1000    5        252204    0.58%        1419078        1406933    0.86%   0.46     1.022     1.013
+  B0.9  InsertionSort    3000    5       2239945   -0.55%       12451930       12564271   -0.89%  -0.70     0.996     1.005
+  B0.9  InsertionSort   10000    5      25031022    0.09%      139509652      139140121    0.27%   0.70     1.004     1.002
+  B0.9  BubbleSort        100    5          4950    0.00%          42243          41058    2.89%   1.34     1.193     1.159
+  B0.9  BubbleSort        300    5         44850    0.00%         456289         440931    3.48%   2.57     1.156     1.117
+  B0.9  BubbleSort       1000    5        499500    0.00%        5823804        5796966    0.46%   0.63     1.096     1.091
+  B0.9  BubbleSort       3000    5       4498500    0.00%       59793513       59737176    0.09%   0.12     1.079     1.078
+  dK, dS = measured mean vs exact mean; z = (mean S - exact)/standard error, |z| < 3 means consistent
+
+TABLE 4. Input order (source M2): mean time, counts and exact theory where a formula is known
+  algorithm                order          n    time (s)        mean K        mean S     exact E[S]       dS
+  QuickSort                random      3000      0.0422         38432        221915         223434   -0.68%
+  QuickSort                random    100000        2.29       2090143      16324917       16234589    0.56%
+  QuickSort                sorted      3000        2.11       4498500       8996596        8997000   -0.00%
+  QuickSort                reverse     3000        2.24       4498500       8996596        8997000   -0.00%
+  QuickSort, random pivot  random      3000      0.0408         39623        225966         223434    1.13%
+  QuickSort, random pivot  random    100000         2.1       2015880      16189077       16234589   -0.28%
+  QuickSort, random pivot  sorted      3000      0.0398         39117        222313         223434   -0.50%
+  QuickSort, random pivot  sorted    100000        2.01       2005967      16223157       16234589   -0.07%
+  QuickSort, random pivot  reverse     3000      0.0284         38828        221825         223434   -0.72%
+  QuickSort, random pivot  reverse   100000        2.12       2049427      16313318       16234589    0.48%
+  InsertionSort            random      3000        1.42       2268418       4541978        4528504    0.30%
+  InsertionSort            random     10000          14      25002370      50158033       50112361    0.09%
+  InsertionSort            sorted      3000     0.00466          2999         34329          34323    0.02%
+  InsertionSort            sorted    100000       0.201         99999       1649843        1649969   -0.01%
+  InsertionSort            reverse     3000        2.24       4498500       8996596        8997000   -0.00%
+  BubbleSort               random      3000        4.16       4498500      28424707       28626262   -0.70%
+  BubbleSort               random     10000        50.1      49995000     361631884      361439738    0.05%
+  BubbleSort               sorted      3000        5.01       4498500      51449511              -        -
+  BubbleSort               reverse     3000        2.63       4498500       8996596        8997000   -0.00%
+  Timsort (counted)        random      3000      0.0274         30779        187434              -        -
+  Timsort (counted)        random    100000        1.75       1531880      13053658              -        -
+  Timsort (counted)        sorted      3000     0.00443          2999         34329          34323    0.02%
+  Timsort (counted)        sorted    100000       0.266         99999       1649843        1649969   -0.01%
+  Timsort (counted)        reverse     3000     0.00474          2999         34329          34323    0.02%
+  Timsort (counted)        reverse   100000       0.271         99999       1649843        1649969   -0.01%
+  Built-in sort (C)        random      3000    0.000657
+  Built-in sort (C)        random    100000      0.0741
+  Built-in sort (C)        sorted      3000    6.48e-05
+  Built-in sort (C)        sorted    100000     0.00971
+  Built-in sort (C)        reverse     3000    6.52e-05
+  Built-in sort (C)        reverse   100000      0.0101
+

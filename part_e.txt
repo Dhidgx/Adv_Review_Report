@@ -1,0 +1,87 @@
+[E1] The paper's main claims (Table 3, Discussion), random input order
+  S/lead = symbol comparisons divided by the paper's leading term; it should tend to 1 as n grows
+  algorithm      src     max n    S/lead     exact   exact 1e6       S/K  paper's S/K limit
+  QuickSort      M2     100000     0.854     0.849       0.869      7.81     ln n/2h = 8.30
+  QuickSort      B0.9   100000     0.925     0.923       0.932     18.67    ln n/2h = 17.71
+  InsertionSort  M2      10000     1.003     1.002       1.000      2.01        c(S) = 2.00
+  InsertionSort  B0.9    10000     1.004     1.002       1.000      5.57        c(S) = 5.56
+  BubbleSort     M2      10000     1.089     1.088       1.059      7.23     ln n/2h = 6.64
+  BubbleSort     B0.9     3000     1.079     1.078       1.045     13.29    ln n/2h = 12.31
+
+  Effect of the source: S(B0.9) / S(M2) at the same n
+  algorithm            n  measured     exact   paper's leading terms predict
+  QuickSort       100000     2.311     2.318   h(M2)/h(B0.9) = 2.132
+  InsertionSort    10000     2.781     2.777   c(B0.9)/c(M2) = 2.778
+  BubbleSort        3000     2.104     2.087   h(M2)/h(B0.9) = 2.132
+
+  Measured mean S vs exact mean, all 33 (source, algorithm, n) groups: largest |z| = 2.57, groups with |z| > 3: 0
+
+[E2] Running time = a*K + b*S, fitted on every run with n >= 1000 (all sources and orders)
+  a = cost of one key comparison (call overhead), b = cost of one symbol comparison, on this computer
+  algorithm                  a (ns)   b (ns)   runs  median |err|
+  QuickSort                     316     84.9     70         11.0%
+  QuickSort, random pivot       342     83.0     75          9.5%
+  InsertionSort                 373     82.0     65          7.3%
+  BubbleSort                    465     65.9     45          7.9%
+  Timsort (counted)             311     96.5    100         13.0%
+  QuickSort, M2, n = 100000: a*K = 0.66 s + b*S = 1.39 s = 2.05 s (measured 2.29 s): symbol work is 68% of the time
+  Local log-log slope on the 3 largest n (random order, M2):
+  algorithm        K only   S only    a*K + b*S   measured
+  QuickSort         1.139    1.215        1.189      1.131
+  InsertionSort     2.001    1.996        2.000      1.935
+  BubbleSort        2.000    2.112        2.053      2.028
+
+[E3] Baselines, random order, source M2. S0 = (1/(2h)) n ln^2 n is the paper's asymptotic lower bound for any sorting algorithm
+  n = 10000
+  algorithm                  time (s)       mean K         mean S     S/S0
+  QuickSort                    0.1707       151577         994709     1.63
+  QuickSort, random pivot      0.1537       153284        1000580     1.64
+  InsertionSort               14.0084     25002370       50158033    81.97
+  BubbleSort                  50.1111     49995000      361631884   590.98
+  Timsort (counted)            0.1239       120167         829028     1.35
+  Built-in sort (C)            0.0031
+  n = 100000
+  algorithm                  time (s)       mean K         mean S     S/S0
+  QuickSort                    2.2940      2090143       16324917     1.71
+  QuickSort, random pivot      2.1009      2015880       16189077     1.69
+  Timsort (counted)            1.7484      1531880       13053658     1.37
+  Built-in sort (C)            0.0741
+  The C built-in sort is 31x faster than our Python QuickSort at n = 100000
+
+[E4] Input order, source M2
+  QuickSort, first pivot, n = 3000: sorted 2.108 s, reverse 2.237 s, random 0.042 s (50x slower when sorted)
+  QuickSort, random pivot, n = 3000: sorted 0.040 s, reverse 0.028 s, random 0.041 s
+  BubbleSort, n = 3000: sorted (no swaps) S = 51449511, 5.01 s; reverse (every pair swapped) S = 8996596, 2.63 s; sorted costs 5.7x the symbols
+  InsertionSort on sorted input (best case, K = n - 1), n = 100000: S/K = 16.50, log2 n = 16.61
+
+[E5] The paper's own formulas
+  (a) Mean cost of comparing two random words (n = 2), simulated with 200000 pairs per source
+      M2    measured 1.9980 | c(S) = Lambda(2) = 2.0000 (Prop. 9) | Prop. 7 as printed gives Lambda(2)/2 = 1.0000
+      B0.9  measured 5.5549 | c(S) = Lambda(2) = 5.5556 (Prop. 9) | Prop. 7 as printed gives Lambda(2)/2 = 2.7778
+  (b) n = 5 words, 50000 simulated runs per case, mean S vs Prop. 7
+      M2    InsertionSort measured   16.777 | printed    6.771 | with C(n,2)*Lambda(2)   16.771
+      M2    BubbleSort    measured   22.876 | printed   12.895 | with C(n,2)*Lambda(2)   22.895
+      B0.9  InsertionSort measured   46.549 | printed   18.580 | with C(n,2)*Lambda(2)   46.357
+      B0.9  BubbleSort    measured   57.511 | printed   29.582 | with C(n,2)*Lambda(2)   57.360
+  (c) Prop. 7 against our exact prefix method, exact rationals, n = 2..40 (largest relative difference)
+      QuickSort      as printed: 3.9e-13   with C(n,2)*Lambda(2): 3.9e-13 (QuickSort has no such first term)
+      InsertionSort  as printed: 8.5e-01   with C(n,2)*Lambda(2): 1.9e-13 
+      BubbleSort     as printed: 5.0e-01   with C(n,2)*Lambda(2): 7.9e-14 
+  (d) Exact mean minus the expansion to second order (Theorem 10, Table 3). A correct expansion leaves
+      QuickSort: kappa2*n (a constant per n); InsertionSort: o(n); BubbleSort: o(n^2)
+      d_printed = footnote 5; d_def = constant term of Lambda(s) at s = 1, the paper's own definition
+      source M2: d_printed = 1.0000, d_def = 0.5000
+              n   QS d_printed       QS d_def    Ins kappa0-c/4  Ins kappa0/2-c/4   Bub d_printed       Bub d_def
+                       (per n)        (per n)           (per n)           (per n)       (per n^2)       (per n^2)
+           1000        -0.0656         6.8421            1.5608            0.0082         -0.1229          0.0021
+          10000        -2.3424         6.8680            1.5537            0.0010         -0.1247          0.0003
+         100000        -4.6416         6.8713            1.5528            0.0001         -0.1250          0.0000
+        1000000        -6.9438         6.8717            1.5527            0.0000         -0.1250          0.0000
+      source B0.9: d_printed = 5.1115, d_def = 2.5558
+              n   QS d_printed       QS d_def    Ins kappa0-c/4  Ins kappa0/2-c/4   Bub d_printed       Bub d_def
+                       (per n)        (per n)           (per n)           (per n)       (per n^2)       (per n^2)
+           1000       -24.7927        10.5165            1.8257            0.0048         -1.4725         -0.8335
+          10000       -36.5235        10.5554            1.8217            0.0008         -1.4829         -0.8439
+         100000       -48.2894        10.5592            1.8216            0.0007         -1.4835         -0.8445
+        1000000       -60.0590        10.5593            1.8212            0.0002         -1.4836         -0.8446
+
