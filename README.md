@@ -4,10 +4,6 @@ Code for the Analysis of Algorithms research-paper implementation assignment.
 
 **Paper:** J. Clément, T. H. Nguyen Thi and B. Vallée, "A general framework for the realistic analysis of sorting and searching algorithms. Application to some popular algorithms", STACS 2013, LIPIcs, pp. 598–609, doi:10.4230/LIPIcs.STACS.2013.598.
 
-**Author:** Mudassar Hussain (Reg. No. 2026(S)-MSCS-201), Department of Computer Science, University of Engineering and Technology (UET), Lahore
-
-**Submitted to:** Dr. Abqa Javed
-
 **Repository:** https://github.com/Dhidgx/Adv_Review_Report
 
 ```
